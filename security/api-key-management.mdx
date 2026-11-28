@@ -36,7 +36,7 @@ A key made in wp-admin acts as the person who created it. A respira.press connec
 wp option update respira_run_as_user_id <user ID>
 ```
 
-Respira remembers that user for each connection, so removing the setting later does not move the connection back to the administrator. A setting that gives a connection more rights than the user it was set to before applies only while the setting is there.
+Respira remembers that user for each connection, so removing the setting later does not move the connection back to the administrator. A remembered user only moves down: a new user is remembered only when it can do nothing the remembered user cannot. A higher user, one who can do anything more, applies only while the setting is in place; remove the setting and the connection is back on the remembered user.
 
 If a call is refused with `respira_run_as_unbound_connection`, this site has set its connections to act as a chosen user before, and this connection has no user yet. Respira refused it rather than run it as the administrator. Run the command above with the user it should act as, then retry. `respira_run_as_user_missing` means the chosen user no longer exists on the site: point the setting at an existing user the same way.
 
