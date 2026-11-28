@@ -28,6 +28,18 @@ Underneath the profile, each key holds scopes: `read_basic`, `read_fidelity` and
 
 Give each assistant, contractor or automation its own key with the smallest profile that does the job.
 
+## Which WordPress user a connection acts as
+
+A key made in wp-admin acts as the person who created it. A respira.press connection (the dashboard site token, a team member's token or a sign-in) acts as the site's first administrator, unless you choose a user for it:
+
+```bash
+wp option update respira_run_as_user_id <user ID>
+```
+
+Respira remembers that user for each connection, so removing the setting later does not move the connection back to the administrator. A remembered user only moves down: a new user is remembered only when it can do nothing the remembered user cannot. A higher user, one who can do anything more, applies only while the setting is in place; remove the setting and the connection is back on the remembered user.
+
+If a call is refused with `respira_run_as_unbound_connection`, this site has set its connections to act as a chosen user before, and this connection has no user yet. Respira refused it rather than run it as the administrator. Run the command above with the user it should act as, then retry. `respira_run_as_user_missing` means the chosen user no longer exists on the site: point the setting at an existing user the same way.
+
 ## Expiry
 
 A key keeps working until you revoke or rotate it, or until the site's licence ends, which switches off every key on that site. Keys do not yet take an expiry date you choose. For short-lived access, use [OAuth sign-in](/security/oauth-sign-in): its tokens expire on their own.
