@@ -7,10 +7,22 @@ description: "How Respira handles your content and what data is sent between you
 
 Respira connects your AI assistant to your WordPress site, and you choose the route:
 
-- **Direct connection** (the local MCP server, or your site's own MCP address). Your content goes between your site and your AI, never through Respira's servers.
+- **Direct connection** (the local MCP server, or your site's own MCP address). Your content goes between your site and your AI, not through Respira's servers, apart from [a few tools](#tools-that-send-content-to-respira).
 - **The official ChatGPT plugin.** It uses Respira's relay in Frankfurt: requests and page content pass through it, and it logs operational details and does not store request or response content. [How the relay works](https://www.respira.press/privacy#relay).
 
 Understanding what data is transmitted helps you operate safely.
+
+## Tools that send content to Respira
+
+Some tools run on Respira's servers, on every connection:
+
+- **Rendered design check** (`respira_check_design` with `rendered: true`). Respira opens the page address it is given, which can be a share link to a draft, and stores screenshots and findings.
+- **HTML conversion** (`respira_convert_html_to_builder`). A page styled by the Tailwind CDN script is sent to Respira to build its CSS, and is not stored. After a conversion, Respira stores the new page's title, address and size.
+- **Murmur.** Respira stores each note, the reviewer's name and email, and the page text the note points at.
+- **Client reports and bug reports.** Respira stores the text your AI writes in them.
+- **Speed test.** Respira receives the page address and passes on Google's result, unless your site uses its own Google key. The cloud accessibility scan, off by default, works the same way.
+
+Your AI can use these tools while it works on your request. You can switch each one off for your AI in wp-admin, except bug reports.
 
 ## What data is sent
 
