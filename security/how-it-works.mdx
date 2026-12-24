@@ -75,9 +75,10 @@ If your API key is compromised, revoke it immediately in WordPress Admin (Respir
 
 That depends on the route you choose.
 
-- **Direct connection** (the local MCP server, or your site's own MCP address). Your content goes between your site and your AI, never through Respira's servers. Respira itself does not send it to Anthropic, OpenAI or other third parties. Your AI assistant (Cursor, Claude Code, etc.) receives it to process your requests, under its provider's terms.
-- **The official ChatGPT plugin.** It uses Respira's relay in Frankfurt: requests and page content pass through it, and it logs operational details and does not store request or response content. [How the relay works](https://www.respira.press/privacy#relay).
+- **Direct connection** (the local MCP server, or your site's own MCP address). Your content goes between your site and your AI, not through Respira's servers, apart from [a few tools](/security/data-privacy#tools-that-send-content-to-respira). Respira itself does not send it to Anthropic, OpenAI or other third parties. Your AI assistant (Cursor, Claude Code, etc.) receives it to process your requests, under its provider's terms.
+- **The official ChatGPT plugin.** It has one address for everyone, and every WordPress site has its own, so Respira's relay in Frankfurt passes each request to the right site. Requests and page content pass through it, and it logs operational details and does not store request or response content. [Why there is a relay, and how it works](https://www.respira.press/privacy#relay).
 - **Respira AER.** It is a hosted workspace in your dashboard, so it processes the content each run needs, sends it to the AI provider you choose, and keeps your threads until you delete them.
+- **Respira CLI.** By default it sends page reads and edits, with the site's key, through respira.press. Add `--mode direct` or set `RESPIRA_MODE=direct` to send them straight to your site. [What Respira records](https://www.respira.press/privacy#cli).
 
 Analysis tools run on your WordPress server.
 
