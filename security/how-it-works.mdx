@@ -73,7 +73,13 @@ If your API key is compromised, revoke it immediately in WordPress Admin (Respir
 
 ### Is my content sent to external servers?
 
-Respira communicates only between your local MCP server and your WordPress site. Analysis tools run on your WordPress server. Content is not sent to Anthropic, OpenAI, or other third parties by Respira itself. Your AI assistant (Cursor, Claude Code, etc.) receives the content locally to process your requests.
+That depends on the route you choose.
+
+- **Direct connection** (the local MCP server, or your site's own MCP address). Your content goes between your site and your AI, never through Respira's servers. Respira itself does not send it to Anthropic, OpenAI or other third parties. Your AI assistant (Cursor, Claude Code, etc.) receives it to process your requests, under its provider's terms.
+- **The official ChatGPT plugin.** It uses Respira's relay in Frankfurt: requests and page content pass through it, and it logs operational details and does not store request or response content. [How the relay works](https://www.respira.press/privacy#relay).
+- **Respira AER.** It is a hosted workspace in your dashboard, so it processes the content each run needs, sends it to the AI provider you choose, and keeps your threads until you delete them.
+
+Analysis tools run on your WordPress server.
 
 ## See Also
 
