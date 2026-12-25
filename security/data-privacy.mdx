@@ -40,18 +40,20 @@ Respira also keeps records of how it is used. They are linked to your account, l
 | Once a week | Counts about site memory, WordPress knowledge records and abilities, and the names of actions other plugins offer to AI apps. |
 | A skill opens | The skill, the site address and the AI app. |
 | A skill finishes, only after your yes | The skill, the site address, the versions, the tools used, whether it worked, and counts or a score of what it found. |
-| The local MCP server crashes | Every version up to 8.9.16 sends the error message, which can name your site, the file paths, your computer's name and details of its system, with the kind of error and the versions. Before storing the report, Sentry removes the message, the paths and the computer's name. Reports from 24 December 2026 or earlier can still hold them. Later versions send only the kind of error, the place in Respira's code and the versions. |
+| The local MCP server crashes, up to 8.9.16 | The error message, which can name your site, the file paths, your computer's name, details of its system, the kind of error and the versions. Sentry removes the message, the paths and the computer's name before storing the report. Reports from 24 December 2026 or earlier can still hold them. |
+| The local MCP server crashes, from 8.9.17 | The kind of error, the step that failed, the place in Respira's code, the versions of Respira and Node, the name of your operating system, the time and a random report id. Never the error message, your site address or your computer's name. |
 | Licence checks | The licence key, the site's address and title, the plugin version, the page builders and plugin names, and at activation the theme. |
 | WooCommerce add-on, once a day | The licence key, the site address, the versions, and the number, total value, currency and source of orders that came through AI agents. No customer or product details. |
 | Respira Code, once a day | The licence key, the site address, the versions, how often each action ran, and the name and state of each app. |
 | A converted page | The licence key, the site address, and the page's title, ID, status, edit and preview addresses, page builder, size and warnings, and which AI app asked for it. |
 
-Tool call records need two switches, because the plugin carries out each call the local MCP server makes and keeps its own record of it:
+The switches. Tool call records need the first two, because the plugin carries out each call the local MCP server makes and keeps its own record of it:
 
 - **The plugin:** the usage reporting opt-out in the plugin's Settings stops its tool call, action, weekly and error records.
 - **The local MCP server:** `RESPIRA_USAGE_OPT_OUT=1`, set where your AI app starts it, stops its records of tool calls and opened skills.
+- **Crash reports of the local MCP server:** no switch up to 8.9.16. From 8.9.17, `RESPIRA_ERROR_REPORTS=off` stops only them. `DO_NOT_TRACK=1` and `RESPIRA_USAGE_OPT_OUT=1` stop them too. They are not linked to an account, and Sentry deletes them after 30 days.
 
-Licence checks, the daily checks of the two add-ons and the record of a converted page have no switch. Crash reports of the local MCP server have none in versions up to 8.9.16. They are not linked to an account, and are deleted after 30 days. [The full list, and how long records are kept](https://www.respira.press/privacy#usage-records).
+Licence checks, the daily checks of the two add-ons and the record of a converted page have no switch. [The full list, and how long records are kept](https://www.respira.press/privacy#usage-records).
 
 ## What data is sent
 
