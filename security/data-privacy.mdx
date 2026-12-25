@@ -31,7 +31,8 @@ Respira also keeps records of how it is used. They are linked to your account, l
 
 | When | What Respira receives |
 | --- | --- |
-| Each tool call | The tool, the site address, the page or post ID, how long it took, whether it worked and a short error reason. Also the versions, the AI app, the page builders, theme and plugin names, the rough size of an edit in lines, and a one-way hash of what the tool was given. |
+| Each tool call | The tool, the site address, how long it took, whether it worked and a short error reason. Also the versions, the AI app, the page builder, the kind of theme, and a one-way hash of what the tool was given. |
+| Each action in the plugin | The licence key, the site address, the action and the tool, the page or post ID, the rough size of an edit in lines, the versions, the AI app, the page builders, and the theme and plugin names. |
 | Once a week | Counts about site memory, WordPress knowledge records and abilities, and the names of actions other plugins offer to AI apps. |
 | A skill opens | The skill, the site address and the AI app. |
 | A skill finishes, only after your yes | The skill, the site address, the versions, the tools used, whether it worked, and counts or a score of what it found. |
@@ -39,11 +40,11 @@ Respira also keeps records of how it is used. They are linked to your account, l
 | Licence checks | The licence key, the site's address and title, the plugin version, the page builders and plugin names, and at activation the theme. |
 | WooCommerce add-on, once a day | The licence key, the site address, the versions, and the number, total value, currency and source of orders that came through AI agents. No customer or product details. |
 | Respira Code, once a day | The licence key, the site address, the versions, how often each action ran, and the name and state of each app. |
-| A converted page | The licence key, the site address, and the page's title, ID, status, edit and preview addresses, page builder and size. |
+| A converted page | The licence key, the site address, and the page's title, ID, status, edit and preview addresses, page builder, size and warnings, and which AI app asked for it. |
 
 Tool call records need two switches, because the plugin carries out each call the local MCP server makes and keeps its own record of it:
 
-- **The plugin:** the usage reporting opt-out in the plugin's Settings stops its tool call, weekly and error records.
+- **The plugin:** the usage reporting opt-out in the plugin's Settings stops its tool call, action, weekly and error records.
 - **The local MCP server:** `RESPIRA_USAGE_OPT_OUT=1`, set where your AI app starts it, stops its records of tool calls and opened skills.
 
 Licence checks, the daily checks of the two add-ons and the record of a converted page have no switch. [The full list, and how long records are kept](https://www.respira.press/privacy#usage-records).
