@@ -5,7 +5,7 @@ description: "54 Respira tools for Advanced Custom Fields covering field reads a
 
 # Advanced Custom Fields tools
 
-Advanced Custom Fields (ACF) powers flexible content models across approximately 2 million WordPress sites. Respira v6.6.0 ships **54 ACF tools** under the `respira_acf_*` namespace. Every write tool is snapshot-backed, dry-run previewable, and license-tier gated.
+Advanced Custom Fields (ACF) powers flexible content models across approximately 2 million WordPress sites. Respira v6.6.0 ships **54 ACF tools** under the `respira_acf_*` namespace. Values change on the post at once, with no draft copy, so ask for a dry run first. See [Safety model](#safety-model).
 
 ## Prerequisites
 
@@ -33,8 +33,8 @@ Read, write, validate, and manage ACF field values and field groups.
 |---|---|
 | `respira_acf_get_field` | Read a single ACF field value from a post. |
 | `respira_acf_get_fields` | Read every ACF field value attached to a post. |
-| `respira_acf_update_field` | Update a single ACF field (snapshotted, supports `dry_run`). |
-| `respira_acf_update_fields` | Bulk-update multiple fields on a single post in one snapshot. |
+| `respira_acf_update_field` | Update a single ACF field. Returns the old value, supports `dry_run`. |
+| `respira_acf_update_fields` | Update several fields on a single post. Returns the old values. |
 | `respira_acf_delete_field` | Remove a stored field value. Field definition stays intact. |
 | `respira_acf_list_field_groups` | List every registered field group. |
 | `respira_acf_get_field_group` | Fetch a field group with all its field definitions. |
@@ -112,12 +112,17 @@ Site-wide settings stored on ACF options pages. ACF Pro only.
 
 ## Safety model
 
-Every ACF write:
+Every ACF value write:
 
-- **Captures a snapshot before and after** via `Respira_Snapshots::capture_snapshot()`. Roll back with `respira_restore_snapshot`.
-- **Supports `dry_run: true`** to preview the change without touching the database.
+- **Is live at once.** There is no draft copy and no approval step.
+- **Is not undone by a snapshot.** Snapshots do not hold ACF values, so `respira_restore_snapshot` does not bring one back. To undo, write the old value again.
+- **Supports `dry_run: true`** to preview the change without touching the database. The exceptions are `respira_acf_delete_repeater_row` and `respira_acf_delete_flexible_layout`, which delete at once.
 - **Writes to the audit log** (`wp_respira_audit_log`) with action, resource type, resource ID, timestamp.
 - **Enforces scope gating** in the PHP handler: `write` scope for single-post writes, `write_bulk` scope for bulk operations.
+
+<Callout kind="info">
+Setting or deleting a field returns the old value. Row, layout, gallery, relationship, copy and bulk writes do not. Read the values before those writes if you may want them back.
+</Callout>
 
 ## Example workflows
 
@@ -131,7 +136,8 @@ await respira_acf_bulk_update_fields({
   post_ids: ids,
   fields: { warranty_months: 24, country_of_origin: 'Portugal' }
 })
-// Each product gets its own before/after snapshot.
+// The values change on all these products at once.
+// Read the old values first: the answer does not return them.
 ```
 
 ### Migrate a field group from staging to production
