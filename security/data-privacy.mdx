@@ -15,31 +15,38 @@ Understanding what data is transmitted helps you operate safely.
 
 ## Tools that send content to Respira
 
-Some tools run on Respira's servers, on every connection:
+Some tools run on Respira's servers, whichever way you connect:
 
-- **Rendered design check** (`respira_check_design` with `rendered: true`). Respira opens the page address it is given, which can be a share link to a draft, and stores screenshots and findings.
-- **HTML conversion** (`respira_convert_html_to_builder`). A page styled by the Tailwind CDN script is sent to Respira to build its CSS. After a conversion, Respira stores the new page's title, address and size.
+- **Rendered design check** (`respira_check_design` with `rendered: true`). Respira opens the page address it is given, which can be a share link to a draft. It stores screenshots, short pieces of the page's text and the findings. They are not deleted automatically yet.
+- **HTML conversion** (`respira_convert_html_to_builder`). A page styled by the Tailwind CDN script is sent to Respira whole, to build its CSS. It is not stored. After any conversion, Respira stores [a record of the new page](#usage-records-and-licence-checks), without its content.
 - **Murmur.** Respira stores each note, the reviewer's name and email, and the page text the note points at.
-- **Client reports and bug reports.** Respira stores the text your AI writes in them.
+- **Client reports and bug reports.** Respira stores the text your AI writes in them. Bug reports also reach me by email and Slack. If one is published on the bug list, signed-in users see its title and summary, never your site.
 - **Speed test.** Respira receives the page address and passes on Google's result, unless your site uses its own Google key. The cloud accessibility scan, off by default, works the same way.
 
 Your AI can use these tools while it works on your request. You can switch each one off for your AI in wp-admin, except bug reports.
 
 ## Usage records and licence checks
 
-Respira also keeps records of how it is used. They are linked to your account, licence and site address, so they are not anonymous. They hold no prompts, no tool results and no page content.
+Respira also keeps records of how it is used. They are linked to your account, licence and site address, so they are not anonymous. They hold no prompts and no page content. [Tools that send page content](#tools-that-send-content-to-respira) are a separate matter.
 
-- **Each tool call:** the tool, the site address, the page or post ID, how long it took, whether it worked, the versions, the AI app, and the site's page builders, theme and plugin names.
-- **Once a week:** counts of what was used, and the names of actions other plugins offer to AI apps.
-- **Licence checks:** the licence key, the site's address and title, the versions, and its page builders, theme and plugin names.
-- **WooCommerce add-on, once a day:** the number and total value of orders that came through AI agents, with the currency and the source. No customer or product details.
+| When | What Respira receives |
+| --- | --- |
+| Each tool call | The tool, the site address, the page or post ID, how long it took, whether it worked and a short error reason. Also the versions, the AI app, the page builders, theme and plugin names, the rough size of an edit in lines, and a one-way hash of what the tool was given. |
+| Once a week | Counts about site memory, WordPress knowledge records and abilities, and the names of actions other plugins offer to AI apps. |
+| A skill opens | The skill, the site address and the AI app. |
+| A skill finishes, only after your yes | The skill, the site address, the versions, the tools used, whether it worked, and counts or a score of what it found. |
+| The local MCP server crashes | The kind of error, the place in Respira's code and the versions. |
+| Licence checks | The licence key, the site's address and title, the plugin version, the page builders and plugin names, and at activation the theme. |
+| WooCommerce add-on, once a day | The licence key, the site address, the versions, and the number, total value, currency and source of orders that came through AI agents. No customer or product details. |
+| Respira Code, once a day | The licence key, the site address, the versions, how often each action ran, and the name and state of each app. |
+| A converted page | The licence key, the site address, and the page's title, ID, status, edit and preview addresses, page builder and size. |
 
-There are two switches. If you use both the plugin and the local MCP server, set both:
+Tool call records need two switches, because the plugin carries out each call the local MCP server makes and keeps its own record of it:
 
-- **The plugin:** the usage reporting opt-out in the plugin's Settings stops its tool call and weekly records.
-- **The local MCP server:** set `RESPIRA_USAGE_OPT_OUT=1` where your AI app starts it.
+- **The plugin:** the usage reporting opt-out in the plugin's Settings stops its tool call, weekly and error records.
+- **The local MCP server:** `RESPIRA_USAGE_OPT_OUT=1`, set where your AI app starts it, stops its records of tool calls and opened skills.
 
-Licence checks and the WooCommerce totals have no switch. [The full list, and how long records are kept](https://www.respira.press/privacy#usage-records).
+Licence checks, the daily checks of the two add-ons and the record of a converted page have no switch. [The full list, and how long records are kept](https://www.respira.press/privacy#usage-records).
 
 ## What data is sent
 
