@@ -20,7 +20,7 @@ Some tools run on Respira's servers, whichever way you connect:
 - **Rendered design check** (`respira_check_design` with `rendered: true`). Respira opens the page address it is given, which can be a share link to a draft. It stores screenshots, short pieces of the page's text and the findings. They are not deleted automatically yet.
 - **HTML conversion** (`respira_convert_html_to_builder`). A page styled by the Tailwind CDN script is sent to Respira whole, to build its CSS. It is not stored. After any conversion, Respira stores [a record of the new page](#usage-records-and-licence-checks), without its content.
 - **Murmur.** Respira stores each note, the reviewer's name and email, and the page text the note points at.
-- **Client reports and bug reports.** Respira stores the text your AI writes in them. Bug reports also reach me by email and Slack. If one is published on the bug list, signed-in users see its title and summary, never your site.
+- **Client reports and bug reports.** Respira stores the text your AI writes in them. Bug reports also reach me by email and Slack. If one is published on the bug list, signed-in users see its title and summary. The site address field stays hidden, but the title and summary can name your site.
 - **Speed test.** Respira receives the page address and passes on Google's result, unless your site uses its own Google key. The cloud accessibility scan, off by default, works the same way.
 - **Security audit.** Respira receives the licence key, the site address, the WordPress version, and the names and versions of your plugins and themes, to compare them with known vulnerabilities. They are not stored. An audit you start in the dashboard is stored with its result.
 - **Stock image search.** Respira receives the search words, the licence key and the site address, and passes the words on to Unsplash. They are not stored.
@@ -35,12 +35,12 @@ Respira also keeps records of how it is used. They are linked to your account, l
 
 | When | What Respira receives |
 | --- | --- |
-| Each tool call | The tool, the site address, how long it took, whether it worked and a short error reason. Also the versions, the AI app, the page builder, the kind of theme, and a one-way hash of what the tool was given. |
+| Each tool call | The tool, the site address, the time, how long it took, whether it worked and a short error reason. Also a random session ID, the versions, the AI app, the page builder, the kind of theme, and a one-way hash of what the tool was given. When the AI looks for a tool, the search words that match Respira's own tool list. |
 | Each action in the plugin | The licence key, the site address, the action and the tool, the page or post ID, the rough size of an edit in lines, the versions, the AI app, the page builders, and the theme and plugin names. |
-| Once a week | Counts about site memory, WordPress knowledge records and abilities, and the names of actions other plugins offer to AI apps. |
+| Once a week | The versions, counts about site memory, WordPress knowledge records and abilities, and the names of actions other plugins offer to AI apps. |
 | A skill opens | The skill, the site address and the AI app. |
 | A skill finishes, only after your yes | The skill, the site address, the versions, the tools used, whether it worked, and counts or a score of what it found. |
-| The local MCP server crashes, up to 8.9.16 | The error message, which can name your site, the file paths, your computer's name, details of its system, the kind of error and the versions. Sentry removes the message, the paths and the computer's name before storing the report. Reports from 24 December 2026 or earlier can still hold them. |
+| The local MCP server crashes, up to 8.9.16 | The error message, which can name your site, the file paths, your computer's name, details of its system, the kind of error and the versions. Also lines of Respira's own code and sometimes the names of installed packages. Sentry removes the message, the paths on your computer and its name before storing the report. Reports from 24 December 2026 or earlier can still hold them, until 23 January 2027 at the latest. |
 | The local MCP server crashes, from 8.9.17 | The kind of error, the step that failed, the place in Respira's code, the versions of Respira and Node, the name of your operating system, the time and a random report id. Never the error message, your site address or your computer's name. |
 | Licence checks | The licence key, the site's address and title, the plugin version, the page builders and plugin names, and at activation the theme. |
 | WooCommerce add-on, once a day | The licence key, the site address, the versions, and the number, total value, currency and source of orders that came through AI agents. No customer or product details. |
