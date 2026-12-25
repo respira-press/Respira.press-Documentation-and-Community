@@ -25,6 +25,22 @@ Some tools run on Respira's servers, on every connection:
 
 Your AI can use these tools while it works on your request. You can switch each one off for your AI in wp-admin, except bug reports.
 
+## Usage records and licence checks
+
+Respira also keeps records of how it is used. They are linked to your account, licence and site address, so they are not anonymous. They hold no prompts, no tool results and no page content.
+
+- **Each tool call:** the tool, the site address, the page or post ID, how long it took, whether it worked, the versions, the AI app, and the site's page builders, theme and plugin names.
+- **Once a week:** counts of what was used, and the names of actions other plugins offer to AI apps.
+- **Licence checks:** the licence key, the site's address and title, the versions, and its page builders, theme and plugin names.
+- **WooCommerce add-on, once a day:** the number and total value of orders that came through AI agents, with the currency and the source. No customer or product details.
+
+There are two switches. If you use both the plugin and the local MCP server, set both:
+
+- **The plugin:** the usage reporting opt-out in the plugin's Settings stops its tool call and weekly records.
+- **The local MCP server:** set `RESPIRA_USAGE_OPT_OUT=1` where your AI app starts it.
+
+Licence checks and the WooCommerce totals have no switch. [The full list, and how long records are kept](https://www.respira.press/privacy#usage-records).
+
 ## What data is sent
 
 Depending on the tool you use, requests may include:
