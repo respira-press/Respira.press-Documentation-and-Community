@@ -5,7 +5,7 @@ description: "How Respira snapshots every change, how long snapshots are kept, h
 
 ## Undo and verifying a restore
 
-Respira takes a snapshot of a page or post before every change it makes. Any change is one restore away.
+Respira takes a snapshot of a page or post before every change it makes. A change to its content, layout or SEO fields is one restore away.
 
 ## What a snapshot holds
 
@@ -14,6 +14,8 @@ Each snapshot records the content, the page builder data and the protected setti
 - **Builder data fingerprint**: the page builder's own stored layout
 - **Rendered fingerprint**: the page as visitors see it
 - **Settings fingerprint**: the protected page settings Respira restores with it
+
+ACF values and other plugins' custom fields are not in a snapshot, so a restore leaves them as they are. See [ACF tools](/tools/acf/overview#safety-model).
 
 Snapshots are kept for 90 days by default. Pinned snapshots are kept until you unpin them.
 
